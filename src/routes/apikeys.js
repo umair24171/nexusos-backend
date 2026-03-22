@@ -55,9 +55,10 @@ router.post('/', authMiddleware, createApiKeyValidator, async (req, res, next) =
         id: apiKey._id,
         name: apiKey.name,
         keyPrefix: apiKey.keyPrefix,
-        createdAt: apiKey.createdAt
+        createdAt: apiKey.createdAt,
+        key
       },
-      `API key created successfully. Save this - it will not be shown again: ${key}`,
+      'API key created successfully. Save this key — it will not be shown again.',
       null,
       201
     );
