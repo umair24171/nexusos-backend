@@ -3,6 +3,7 @@ const Agent = require('../models/Agent');
 const AuditLog = require('../models/AuditLog');
 const User = require('../models/User');
 const authMiddleware = require('../middleware/auth');
+const apiKeyAuthMiddleware = require('../middleware/apiKeyAuth');
 const { sendSuccess, sendError } = require('../utils/response');
 const { getPaginationParams, getPaginationMeta } = require('../utils/pagination');
 const cryptoService = require('../services/cryptoService');
@@ -303,7 +304,7 @@ router.get('/:agentId/logs', authMiddleware, paginationValidator, async (req, re
   }
 });
 
-router.get('/:agentId/stats', authMiddleware, async (req, res, next) => {
+router.get('/:agentId/stats', apiKeyAuthMiddleware, async (req, res, next) => {
   try {
     const agent = await Agent.findOne({
       agentId: req.params.agentId,
